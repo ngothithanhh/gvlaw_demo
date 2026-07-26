@@ -1,0 +1,33 @@
+.sustainability{
+    padding: 40px 0px;
+}
+
+.sustainability .sustainability-content h2{
+    font-size: 35px;
+    padding: 15px 0px;
+    position: relative;
+    color: #DA1E48;
+    margin-top: 20px;
+    text-align: left;
+    /* margin-bottom: 20px; */
+}
+
+.sustainability .sustainability-content h2::after{
+    content: '';
+    width: 150px;
+    height: 2px;
+    background-color: #DA1E48;
+    display: block;
+    position: absolute;
+    bottom: 5px;
+}
+
+.sustainability .btn-read-more{
+    background-color: #DA1E48;
+    color: #fff;
+}
+
+.sustainability .btn-read-more:hover{
+    background-color: #A61939;
+    
+}

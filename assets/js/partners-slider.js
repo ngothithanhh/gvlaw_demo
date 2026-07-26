@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    const partnerSwiper = new Swiper(".partnerSwiper", {
+    const partnerSwiper = new Swiper(".partnerSwiper, .awardsSwiper", {
 
         slidesPerView: 3,
         spaceBetween: 30,

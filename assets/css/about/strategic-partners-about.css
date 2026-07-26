@@ -1,0 +1,52 @@
+.strategic-partners{
+    background: url('../../images/Group-2230.png');
+    position: relative;
+    padding: 60px 0px;
+}
+
+.strategic-partners .section-heading{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.strategic-partners .section-heading h2{
+    font-size:35px;
+    font-weight:300;
+    color:#DA1E48;
+    text-transform:uppercase;
+    margin-bottom:18px;
+}
+
+.strategic-partners .section-heading span{
+    display:block;
+    width:60px;
+    height:3px;
+    margin:auto;
+    background:#DA1E48;
+}
+
+.strategic-partners .row{
+    padding-bottom: 30px;
+}
+
+.strategic-partners .image{
+    text-align: center;
+    background-color: #fff;
+    border-radius: 20px;
+}
+
+.strategic-partners .image img{
+    padding: 30px;
+}
+
+.strategic-partners .btn-read-more{
+    position: relative;
+    left: 50%;
+    transform:  translateX(-50%);
+    color: #fff;
+    background-color: #DA1E48;
+}
+
+.strategic-partners .btn-read-more:hover{
+    background-color: #A61939;
+}

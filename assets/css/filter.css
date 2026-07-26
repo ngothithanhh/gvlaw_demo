@@ -1,0 +1,83 @@
+.publication-filter{
+
+    display:flex;
+
+    gap:16px;
+
+    margin-bottom:50px;
+
+    align-items:center;
+
+}
+
+.publication-filter input{
+
+    flex:1;
+
+    height:45px;
+
+    padding:0 20px;
+
+    border:1px solid #ddd;
+
+    border-radius:6px;
+
+}
+
+.publication-filter select{
+
+    width:170px;
+
+    height:45px;
+
+    border:1px solid #ddd;
+
+    border-radius:6px;
+
+    padding:0 15px;
+
+}
+
+.publication-filter .submit{
+
+    width:140px;
+
+    height:45px;
+
+    background:#000;
+
+    color:#fff;
+
+    border:none;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    border-radius: 10px;
+
+}
+
+.publication-filter .submit:hover{
+
+    background:#c8102e;
+
+}
+
+@media(max-width:991px){
+
+    .publication-filter{
+
+        flex-direction:column;
+
+    }
+
+    .publication-filter input,
+    .publication-filter select,
+    .publication-filter .submit{
+
+        width:100%;
+
+    }
+
+}

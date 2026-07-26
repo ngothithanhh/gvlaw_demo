@@ -1,6 +1,7 @@
 <?php
 
 require_once get_template_directory() . '/inc/ajax/live-search.php';
+require_once get_template_directory() . '/inc/ajax/publications.php';
 
 function gvlaw_setup()
 {
@@ -41,6 +42,23 @@ function gvlaw_assets()
         '1.13.1'
     );
 
+    // Swiper CSS
+    wp_enqueue_style(
+        'swiper-css',
+        'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
+        [],
+        '11.2.10'
+    );
+
+    // Swiper JS
+    wp_enqueue_script(
+        'swiper-js',
+        'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
+        [],
+        '11.2.10',
+        true
+    );
+
     wp_enqueue_style(
         'style',
         get_template_directory_uri() . '/style.css',
@@ -53,6 +71,13 @@ function gvlaw_assets()
         get_template_directory_uri() . '/assets/css/header.css',
         [],
         filemtime(get_template_directory() . '/assets/css/header.css')
+    );
+
+    wp_enqueue_style(
+        'filter-css',
+        get_template_directory_uri() . '/assets/css/filter.css',
+        [],
+        filemtime(get_template_directory() . '/assets/css/filter.css')
     );
 
     wp_enqueue_style(
@@ -129,6 +154,22 @@ function gvlaw_assets()
         filemtime(get_template_directory() . '/assets/css/post-detail.css')
     );
 
+    wp_enqueue_style(
+        'content-feature-css',
+        get_template_directory_uri() . '/assets/css/content-feature.css',
+        [],
+        filemtime(get_template_directory() . '/assets/css/content-feature.css')
+    );
+
+    wp_enqueue_style(
+        'card-css',
+        get_template_directory_uri() . '/assets/css/card.css',
+        [],
+        filemtime(get_template_directory() . '/assets/css/card.css')
+    );
+
+    
+
     if(is_front_page()){
         wp_enqueue_style(
             'hero',
@@ -170,22 +211,6 @@ function gvlaw_assets()
 
         );
 
-        // Swiper CSS
-        wp_enqueue_style(
-            'swiper-css',
-            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
-            [],
-            '11.2.10'
-        );
-
-        // Swiper JS
-        wp_enqueue_script(
-            'swiper-js',
-            'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
-            [],
-            '11.2.10',
-            true
-        );
 
         wp_enqueue_script(
             'partners-slider-js',
@@ -211,12 +236,6 @@ function gvlaw_assets()
             true
         );
 
-        wp_enqueue_style(
-            'card-css',
-            get_template_directory_uri() . '/assets/css/card.css',
-            ['partners-home'],
-            filemtime(get_template_directory() . '/assets/css/card.css')
-        );
 
         wp_enqueue_style(
             'banner-intro-home-css',
@@ -232,7 +251,106 @@ function gvlaw_assets()
             filemtime(get_template_directory() . '/assets/css/awards-home.css')
         );
 
+        wp_enqueue_style(
+            'publications-home-css',
+            get_template_directory_uri() . '/assets/css/publications-home.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/publications-home.css')
+        );
+
+        wp_enqueue_script(
+            'home-js',
+            get_template_directory_uri() . '/assets/js/home.js',
+            ['jquery'],
+            '1.0',
+            true
+        );
+
+        wp_localize_script('home-js', 'gvlaw_ajax', [
+            'ajax_url' => admin_url('admin-ajax.php'),
+            'nonce'    => wp_create_nonce('publication_nonce')
+        ]);
+
     }
+
+    if(is_page('about-us')){
+        wp_enqueue_style(
+            'hero-about-css',
+            get_template_directory_uri() . '/assets/css/about/hero-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/hero-about.css')
+        );
+
+        wp_enqueue_style(
+            'about-intro-css',
+            get_template_directory_uri() . '/assets/css/about/intro-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/intro-about.css')
+        );
+
+        wp_enqueue_style(
+            'about-culture-css',
+            get_template_directory_uri() . '/assets/css/about/culture-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/culture-about.css')
+        );
+
+        wp_enqueue_style(
+            'about-csr-css',
+            get_template_directory_uri() . '/assets/css/about/csr-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/csr-about.css')
+        );
+
+        wp_enqueue_style(
+            'core-values-css',
+            get_template_directory_uri() . '/assets/css/about/core-values-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/core-values-about.css')
+        );
+
+        wp_enqueue_style(
+            'awards-about-css',
+            get_template_directory_uri() . '/assets/css/about/awards-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/awards-about.css')
+        );
+
+        wp_enqueue_script(
+            'partners-slider-js',
+            get_template_directory_uri() . '/assets/js/partners-slider.js',
+            ['swiper-js'],
+            filemtime(get_template_directory() . '/assets/js/partners-slider.js'),
+            true
+        );
+
+        wp_enqueue_style(
+            'strategic-partners-about-css',
+            get_template_directory_uri() . '/assets/css/about/strategic-partners-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/strategic-partners-about.css')
+        );
+
+        wp_enqueue_style(
+            'sustainability-about-css',
+            get_template_directory_uri() . '/assets/css/about/sustainability-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/sustainability-about.css')
+        );
+
+
+    }
+
+    if(is_page('our-culture') || is_page('corporate-social-responsibility') || is_page('our-core-values') || is_page('strategy-partnership') || is_page('honor-ranks-awards')){
+        wp_enqueue_style(
+            'hero-about-css',
+            get_template_directory_uri() . '/assets/css/about/hero-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/hero-about.css')
+        );
+    }
+
+
 
     if (is_singular('partner')) {
         wp_enqueue_style(
@@ -246,3 +364,47 @@ function gvlaw_assets()
 add_action('wp_enqueue_scripts', 'gvlaw_assets');
 require_once get_template_directory() . '/inc/post-types.php';
 require_once get_template_directory() . '/inc/taxonomies.php';
+
+/**
+ * Build WP_Query từ Search + Category + Year
+ */
+function gvlaw_get_filtered_posts($args = [])
+{
+    $search  = isset($_GET['search']) ? sanitize_text_field($_GET['search']) : '';
+    $cat     = isset($_GET['category']) ? absint($_GET['category']) : '';
+    $year    = isset($_GET['year']) ? absint($_GET['year']) : '';
+
+    $defaults = [
+        'post_type'      => 'post',
+        'posts_per_page' => -1,
+        'paged'          => max(1, get_query_var('paged')),
+    ];
+
+    $args = wp_parse_args($args, $defaults);
+
+    if (!empty($search)) {
+        $args['s'] = $search;
+    }
+
+    // if (!empty($cat)) {
+    //     $args['cat'] = $cat;
+    // }
+
+    if ($cat) {
+        // Nếu người dùng chọn category thì dùng category đó
+        $args['cat'] = (int) $cat;
+
+        // Bỏ category_name mặc định để tránh xung đột
+        unset($args['category_name']);
+    }
+
+    if (!empty($year)) {
+        $args['date_query'] = [
+            [
+                'year' => $year,
+            ]
+        ];
+    }
+
+    return new WP_Query($args);
+}

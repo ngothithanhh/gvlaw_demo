@@ -1,0 +1,154 @@
+.about-awards{
+    padding:50px 0;
+    background:#fff;
+}
+
+/* ===== Heading ===== */
+
+.about-awards .section-heading{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.about-awards .section-heading h2{
+    font-size:35px;
+    font-weight:300;
+    color:#DA1E48;
+    text-transform:uppercase;
+    margin-bottom:18px;
+}
+
+.about-awards .section-heading span{
+    display:block;
+    width:60px;
+    height:3px;
+    margin:auto;
+    background:#DA1E48;
+}
+
+/* ===== Swiper ===== */
+
+.awardsSwiper{
+    position:relative;
+    padding:0 45px;
+}
+
+.awardsSwiper .swiper-slide{
+    height:auto;
+}
+
+/* ===== Card ===== */
+
+.award-card{
+    height:100%;
+    border:1px solid #e8e8e8;
+    border-radius:12px;
+    overflow:hidden;
+    background:#fff;
+    transition:.35s;
+}
+
+.award-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.award-card a{
+    display:block;
+    color:inherit;
+    text-decoration:none;
+}
+
+/* ===== Image ===== */
+
+.award-image{
+    padding:18px;
+}
+
+.award-image img{
+    width:100%;
+    height:200px;
+    display:block;
+    object-fit:contain;
+}
+
+/* ===== Content ===== */
+
+.award-content{
+    padding:0 25px 25px;
+    text-align:center;
+}
+
+.award-content h3{
+    font-size:18px;
+    font-weight:500;
+    color:#1F2748;
+    line-height:1.5;
+    min-height:60px;
+    margin-bottom:18px;
+}
+
+.award-content::after{
+    content:"";
+    display:block;
+    width:36px;
+    height:2px;
+    margin:auto;
+    background:#ddd;
+}
+
+/* ===== Navigation ===== */
+
+.awardsSwiper .swiper-button-prev,
+.awardsSwiper .swiper-button-next{
+    color:#999;
+    width:38px;
+    height:38px;
+    opacity: 0;
+    /* display: flex; */
+    /* visibility: hidden; */
+}
+
+.awardsSwiper .swiper-button-prev::after,
+.awardsSwiper .swiper-button-next::after{
+    font-size:26px;
+    font-weight:600;
+}
+
+.awardsSwiper .swiper-button-prev:hover,
+.awardsSwiper .swiper-button-next:hover{
+    color:#DA1E48;
+    
+}
+
+.about-awards:hover .swiper-button-prev,
+.about-awards:hover .swiper-button-next{
+    opacity:1;
+    visibility:visible;
+}
+
+/* ===== Button =====
+
+.btn-read-more{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:14px 38px;
+    margin-top:55px;
+
+    border:2px solid #DA1E48;
+    border-radius:10px;
+
+    color:#DA1E48;
+    font-size:18px;
+    font-weight:600;
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.btn-read-more:hover{
+    background:#DA1E48;
+    color:#fff;
+} */

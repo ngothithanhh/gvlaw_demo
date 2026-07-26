@@ -1,0 +1,124 @@
+.about-intro {
+    padding: 36px 0 74px;
+    color: #252525;
+}
+
+.about-intro__flow {
+    column-count: 3;
+    column-fill: balance;
+    column-gap: 36px;
+}
+
+.about-intro__lead {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.about-intro h2 {
+    margin: 0;
+    color: #da1e48;
+    font-size: 35px;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    line-height: 1.36;
+    text-transform: uppercase;
+}
+
+.about-intro__rule {
+    display: block;
+    width: 72px;
+    height: 2px;
+    margin: 21px 0 19px;
+    background: #da1e48;
+}
+
+.about-intro__copy {
+    color: #252525;
+    font-size: 16px;
+    line-height: 1.62;
+    text-align: justify;
+}
+
+.about-intro__copy p {
+    margin: 0 0 22px;
+}
+
+.about-intro__actions {
+    display: inline-block;
+    width: 100%;
+    margin-top: 3px;
+    border-top: 1px solid #e6e6e6;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.about-intro__action {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-height: 86px;
+    border-bottom: 1px solid #e6e6e6;
+    color: #da1e48;
+    text-decoration: none;
+}
+
+.about-intro__action i {
+    flex: 0 0 43px;
+    font-size: 38px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.about-intro__action span {
+    display: flex;
+    flex-direction: column;
+    color: #da1e48;
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.about-intro__action strong {
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.about-intro__action:hover,
+.about-intro__action:focus-visible {
+    color: #9d1132;
+}
+
+.about-intro__action:hover span,
+.about-intro__action:focus-visible span {
+    color: inherit;
+}
+
+@media (max-width: 991.98px) {
+    .about-intro {
+        padding: 56px 0;
+    }
+
+    .about-intro__flow {
+        column-count: 2;
+        column-gap: 28px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .about-intro {
+        padding: 42px 0 54px;
+    }
+
+    .about-intro__flow {
+        column-count: 1;
+    }
+
+    .about-intro h2 {
+        font-size: 31px;
+    }
+
+    .about-intro__copy {
+        font-size: 15px;
+        text-align: left;
+    }
+}
