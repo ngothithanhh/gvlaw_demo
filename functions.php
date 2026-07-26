@@ -341,7 +341,17 @@ function gvlaw_assets()
 
     }
 
-    if(is_page('our-culture') || is_page('corporate-social-responsibility') || is_page('our-core-values') || is_page('strategy-partnership') || is_page('honor-ranks-awards')){
+    if (is_page([
+        'our-culture',
+        'corporate-social-responsibility',
+        'our-core-values',
+        'strategy-partnership',
+        'honor-ranks-awards',
+        'articles',
+        'legal-updates',
+        'news-events',
+        'job-opportunities',
+    ])) {
         wp_enqueue_style(
             'hero-about-css',
             get_template_directory_uri() . '/assets/css/about/hero-about.css',
