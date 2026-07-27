@@ -12,6 +12,7 @@ $hotline = get_post_meta($page_id, 'gvlaw_about_hotline', true);
 $hotline = $hotline ?: '+84 (28) 3622 3555';
 
 $profile_url = get_post_meta($page_id, 'gvlaw_about_profile_url', true);
+$profile_url = $profile_url ?: get_template_directory_uri() . '/assets/file/GLOBAL-VIETNAM-LAWYERS-PROFILE-.EN_.final-7.2026.pdf';
 
 /*
  * The page editor remains the source of truth. Its paragraphs are distributed
@@ -62,12 +63,10 @@ $content_html = apply_filters('the_content', $content);
                     <span><strong><?php esc_html_e('Hotline', 'gvlaw'); ?></strong><?php echo esc_html($hotline); ?></span>
                 </a>
 
-                <?php if ($profile_url) : ?>
-                    <a class="about-intro__action" href="<?php echo esc_url($profile_url); ?>" target="_blank" rel="noopener">
-                        <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
-                        <span><strong><?php esc_html_e('Download GVL Profile', 'gvlaw'); ?></strong><?php esc_html_e('Download now', 'gvlaw'); ?></span>
-                    </a>
-                <?php endif; ?>
+                <a class="about-intro__action" href="<?php echo esc_url($profile_url); ?>" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
+                    <span><strong><?php esc_html_e('Download GVL Profile', 'gvlaw'); ?></strong><?php esc_html_e('Download now', 'gvlaw'); ?></span>
+                </a>
             </aside>
         </div>
     </div>

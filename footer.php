@@ -25,7 +25,7 @@
                             TO WORK FOR YOU
                         </h3>
                         <div class="contact">
-                            <a href="">contact us</a>
+                            <a href="<?php echo get_permalink(get_page_by_path('contact')); ?>">contact us</a>
                         </div>
                     </div>
                     

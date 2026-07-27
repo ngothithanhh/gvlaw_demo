@@ -20,7 +20,7 @@ function gvlaw_register_partner_cpt()
         'labels'             => $labels,
         'public'             => true,
 
-        'has_archive'        => true,
+        'has_archive'        => false,
         'rewrite'            => [
             'slug' => 'our-lawyers'
         ],

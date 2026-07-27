@@ -350,9 +350,13 @@ function gvlaw_assets()
         'articles',
         'legal-updates',
         'news-events',
-        'job-opportunities',
+        'job-opportunies',
         'practices',
-        'real-estate'
+        'real-estate',
+        'our-people',
+        'our-clients',
+        'recent-major-projects',
+        'contact',
     ])) {
         wp_enqueue_style(
             'hero-about-css',
@@ -360,6 +364,24 @@ function gvlaw_assets()
             [],
             filemtime(get_template_directory() . '/assets/css/about/hero-about.css')
         );
+    }
+
+    if (is_page('our-people')) {
+        wp_enqueue_style(
+            'hero-about-css',
+            get_template_directory_uri() . '/assets/css/about/hero-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/hero-about.css')
+        );
+
+        wp_enqueue_style(
+            'our-people',
+            get_template_directory_uri() . '/assets/css/our-people.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/our-people.css')
+        );
+
+
     }
 
     if(is_page('practices')){
@@ -427,6 +449,55 @@ function gvlaw_assets()
             get_template_directory_uri() . '/assets/js/scroll-animation.js',
             [],
             filemtime(get_template_directory() . '/assets/js/scroll-animation.js'),
+            true
+        );
+    }
+
+    if(is_page('our-clients')){
+        wp_enqueue_style(
+            'our-clients',
+            get_template_directory_uri() . '/assets/css/our-clients.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/our-clients.css')
+
+        );
+    }
+
+    if(is_page('client-evaluation')){
+         wp_enqueue_style(
+            'evaluation',
+            get_template_directory_uri() . '/assets/css/evaluation.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/evaluation.css')
+
+        );
+    }
+
+    if(is_page('recent-major-projects')){
+        wp_enqueue_style(
+            'recent-project',
+            get_template_directory_uri() . '/assets/css/recent-project.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/recent-project.css')
+
+        );
+
+    }
+
+    if(is_page('contact')){
+        wp_enqueue_style(
+            'contact',
+            get_template_directory_uri() . '/assets/css/contact.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/contact.css')
+
+        );
+
+        wp_enqueue_script(
+            'contact-js',
+            get_template_directory_uri() . '/assets/js/contact.js',
+            [],
+            filemtime(get_template_directory() . '/assets/js/contact.js'),
             true
         );
     }

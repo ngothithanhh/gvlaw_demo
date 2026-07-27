@@ -1,3 +1,16 @@
+<?php
+$profile = get_field('profile');
+$profile_url = '';
+
+if (is_array($profile) && !empty($profile['url'])) {
+    $profile_url = $profile['url'];
+} elseif (is_numeric($profile)) {
+    $profile_url = wp_get_attachment_url((int) $profile);
+} elseif (is_string($profile)) {
+    $profile_url = $profile;
+}
+?>
+
 <section class="info">
     <div class="container">
         <div class="row">
@@ -78,9 +91,18 @@
 
                     <?php endif; ?>
                 </div>
-                
 
-                
+                <?php if ($profile_url) : ?>
+                    <div class="partner-profile-action">
+                        <a class="partner-profile-button"
+                            href="<?php echo esc_url($profile_url); ?>"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="bi bi-file-earmark-pdf-fill" aria-hidden="true"></i>
+                            <span><?php esc_html_e('Full Profile', 'gvlaw'); ?></span>
+                        </a>
+                    </div>
+                <?php endif; ?>
 
 
             </div>

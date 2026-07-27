@@ -1,0 +1,172 @@
+.contact-section{
+    padding:80px 0;
+}
+
+.section-title{
+    font-size:28px;
+    font-weight:700;
+    color:#c8102e;
+    margin-bottom:35px;
+    text-transform:uppercase;
+}
+
+.container{
+    padding: 0px 50px;
+}
+
+.office-tabs{
+
+    display:flex;
+    gap:30px;
+
+    margin-bottom:35px;
+
+    border-bottom:1px solid #ddd;
+}
+
+.office-tab{
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    padding-bottom:15px;
+
+    font-weight:700;
+
+    color:#777;
+
+    text-transform:uppercase;
+}
+
+.office-tab.active{
+
+    color:#c8102e;
+}
+
+.office-content{
+
+    display:none;
+}
+
+.office-content.active{
+
+    display:block;
+}
+
+.office-content h3{
+
+    color:#c8102e;
+
+    margin-bottom:25px;
+
+    font-size:34px;
+
+    font-weight:700;
+}
+
+.office-content ul{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+}
+
+.office-content li{
+
+    display:flex;
+
+    gap:18px;
+
+    margin-bottom:25px;
+
+    line-height:1.8;
+}
+
+.office-content img{
+
+    width: 25px;
+    height: 33px;
+    object-fit: contain;
+}
+
+.office-content a{
+
+    color:#222;
+
+    text-decoration:none;
+}
+
+.contact-form input,
+.contact-form textarea{
+
+    width:100%;
+
+    border:1px solid #d8d8d8;
+
+    padding:16px 20px;
+
+    margin-bottom:20px;
+
+    border-radius:4px;
+}
+
+.contact-form textarea{
+
+    min-height:180px;
+
+    resize:vertical;
+}
+
+.contact-form .wpcf7-submit{
+
+    display:block;
+
+    width:max-content;
+
+    border:2px solid #c8102e;
+
+    color:#c8102e;
+
+    background:#fff;
+
+    padding:10px 24px;
+
+    margin-right:auto;
+
+    text-align:left;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.contact-form .wpcf7-submit:hover{
+
+    background:#c8102e;
+
+    color:#fff;
+}
+
+@media(max-width:991px){
+
+    .office-tabs{
+
+        gap:15px;
+    }
+
+    .section-title{
+
+        font-size:32px;
+    }
+
+    .office-content h3{
+
+        font-size:26px;
+    }
+
+}

@@ -1,0 +1,182 @@
+.recent-project-page {
+    padding: 54px 0 82px;
+}
+
+.recent-project-page > .container {
+    max-width: 1180px;
+}
+
+.recent-project-page a {
+    color: #da1e48;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.recent-project-page a:hover,
+.recent-project-page a:focus-visible {
+    color: #a61939;
+    text-decoration: underline;
+}
+
+.recent-project-page .wp-block-tab-list {
+    display: flex;
+    gap: 5px;
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+.recent-project-page .wp-block-tab-list button {
+    position: relative;
+    display: inline-grid;
+    width: 42px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid #e5e5e5;
+    padding: 0;
+    background: #fff;
+    color: #777;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.recent-project-page .wp-block-tab-list button::after {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    left: -1px;
+    height: 2px;
+    background: #da1e48;
+    content: '';
+    opacity: 0;
+}
+
+.recent-project-page .wp-block-tab-list button[aria-selected="true"] {
+    color: #da1e48;
+}
+
+.recent-project-page .wp-block-tab-list button[aria-selected="true"]::after {
+    opacity: 1;
+}
+
+.recent-project-page .wp-block-tab-list button:hover,
+.recent-project-page .wp-block-tab-list button:focus-visible {
+    border-color: #da1e48;
+    color: #da1e48;
+    outline: none;
+}
+
+.recent-project-page .wp-block-tab-panel {
+    display: flow-root;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.62;
+    text-align: justify;
+}
+
+.recent-project-page .wp-block-tab-panel[hidden] {
+    display: none;
+}
+
+.recent-project-page .wp-block-tab-panel > p,
+.recent-project-page .wp-block-tab-panel > h5 {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.recent-project-page .wp-block-tab-panel > p:first-child,
+.recent-project-page .wp-block-tab-panel > h5 {
+    color: #222;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.recent-project-page .wp-block-tab-panel > .wp-block-image {
+    margin: 0;
+}
+
+.recent-project-page .wp-block-tab-panel figure.alignright,
+.recent-project-page .wp-block-tab-panel figure.alignleft {
+    width: min(30%, 330px) !important;
+    max-width: 330px;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.recent-project-page .wp-block-tab-panel figure.alignright {
+    float: right;
+    margin-left: 28px;
+}
+
+.recent-project-page .wp-block-tab-panel figure.alignleft {
+    float: left;
+    margin-right: 28px;
+}
+
+/*
+ * Count both image blocks and images embedded in headings. Some older project
+ * entries were pasted into h5 blocks instead of WordPress image blocks.
+ */
+.recent-project-page .wp-block-tab-panel > .wp-block-image:nth-child(odd of .wp-block-image, .wp-block-heading:has(img)) > figure,
+.recent-project-page .wp-block-tab-panel > .wp-block-heading:nth-child(odd of .wp-block-image, .wp-block-heading:has(img)) img {
+    float: right;
+    margin-right: 0;
+    margin-left: 28px;
+}
+
+.recent-project-page .wp-block-tab-panel > .wp-block-image:nth-child(even of .wp-block-image, .wp-block-heading:has(img)) > figure,
+.recent-project-page .wp-block-tab-panel > .wp-block-heading:nth-child(even of .wp-block-image, .wp-block-heading:has(img)) img {
+    float: left;
+    margin-right: 28px;
+    margin-left: 0;
+}
+
+.recent-project-page .wp-block-tab-panel figure img,
+.recent-project-page .wp-block-tab-panel > h5 img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: cover;
+}
+
+.recent-project-page .wp-block-tab-panel > h5 img {
+    width: min(30%, 330px) !important;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.recent-project-page .wp-block-tab-panel .has-text-align-center {
+    clear: both;
+    margin: 18px 0;
+    color: #777;
+    letter-spacing: .18em;
+    text-align: center;
+}
+
+.recent-project-page .wp-block-tab-panel > p:empty {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+    .recent-project-page {
+        padding: 38px 0 58px;
+    }
+
+    .recent-project-page .wp-block-tab-panel {
+        font-size: 15px;
+        text-align: left;
+    }
+
+    .recent-project-page .wp-block-tab-panel figure.alignright,
+    .recent-project-page .wp-block-tab-panel figure.alignleft,
+    .recent-project-page .wp-block-tab-panel > .wp-block-image:nth-child(odd of .wp-block-image, .wp-block-heading:has(img)) > figure,
+    .recent-project-page .wp-block-tab-panel > .wp-block-image:nth-child(even of .wp-block-image, .wp-block-heading:has(img)) > figure,
+    .recent-project-page .wp-block-tab-panel > h5 img {
+        float: none;
+        width: 100% !important;
+        max-width: none;
+        margin: 0 0 18px;
+    }
+}

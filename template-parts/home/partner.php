@@ -1,3 +1,10 @@
+<?php
+$our_people_page = get_page_by_path('our-people');
+$our_people_url = $our_people_page
+    ? get_permalink($our_people_page)
+    : home_url('/our-people/');
+?>
+
 <section class="home-partners">
 
     <div class="container">
@@ -17,7 +24,7 @@
                         Vietnamese 
                     </p>
 
-                    <a href="<?php echo esc_url(get_post_type_archive_link('partner')); ?>"
+                    <a href="<?php echo esc_url($our_people_url); ?>"
                         class="btn-partner">
 
                         meet our team

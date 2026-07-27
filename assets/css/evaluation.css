@@ -1,0 +1,42 @@
+.container{
+    padding: 30px 50px;
+}
+
+h1{
+    font-size: 30px;
+    color: #da1e48;
+}
+
+p{
+    text-align: justify;
+}
+
+.testimonial-card{
+    padding: 20px;
+}
+
+.testimonial-card p{
+    text-align: center;
+}
+
+.rating{
+    font-size: 26px;
+    color: #da1e48;
+}
+
+.evaluation-page .wp-block-column{
+    border: solid 1px #eee;
+    margin-bottom: 30px !important;
+    box-shadow: 0 3px 6px -4px rgba(0, 0, 0, .16), 0 3px 6px rgba(0, 0, 0, .23);
+
+}
+
+.evaluation-page .wp-block-column:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 30px 40px 0 rgba(0, 0, 0, .2);
+}
+
+a{
+    text-decoration: none;
+    color: #da1e48;
+}

@@ -88,6 +88,38 @@
 
 }
 
+.partner-profile-action{
+    padding-top: 15px;
+}
+
+.partner-profile-button{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid #A61939;
+    border-radius: 5px;
+    padding: 10px 24px;
+    color: #A61939;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.partner-profile-button i{
+    font-size: 25px;
+    line-height: 1;
+}
+
+.partner-profile-button:hover,
+.partner-profile-button:focus-visible{
+    background-color: #A61939;
+    color: #fff;
+    text-decoration: none;
+}
+
 .basic-info .partner-position{
     color: #979997;
 }

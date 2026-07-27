@@ -20,13 +20,19 @@
 
                     <h2>OUR SUSTAINABILITY POLICIES</h2>
 
-                    <a href="#" class="btn-read-more">
+                    <a href="<?php echo esc_url(get_template_directory_uri() . '/assets/file/OUR-SUSTAINABILITY-POLICIES-EN.pdf'); ?>"
+                        class="btn-read-more"
+                        target="_blank"
+                        rel="noopener noreferrer">
                         READ MORE
                     </a>
 
                     <h2>OUR PERSONAL DATA PROTECTION POLICIES</h2>
 
-                    <a href="#" class="btn-read-more">
+                    <a href="<?php echo esc_url(get_template_directory_uri() . '/assets/file/PERSONAL-DATA-PROTECTION-POLICIES_EN.pdf'); ?>"
+                        class="btn-read-more"
+                        target="_blank"
+                        rel="noopener noreferrer">
                         READ MORE
                     </a>
 

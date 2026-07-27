@@ -1,0 +1,26 @@
+.container{
+    padding: 30px 50px;
+}
+
+p{
+    text-align: justify;
+}
+
+h3{
+    color: #da1e48;
+    font-size: 20px;
+    margin: 15px 0px;
+}
+
+ul{
+    list-style: none;
+    padding: 0px;
+}
+
+li{
+    font-size: 16px;
+}
+
+summary{
+    color: #da1e48;
+}
