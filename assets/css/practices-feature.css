@@ -1,0 +1,118 @@
+.hero-banner{
+    z-index: 1;
+}
+
+.feature-content{
+    text-align: justify;
+    padding-top: 0;
+    margin-top: -120px;
+    z-index: 30;
+    position: relative;
+}
+
+.feature-content .container{
+    border: solid 1px #eee;
+    padding: 30px;
+    border-radius: 20px;
+    background: white;
+
+}
+
+.feature-content h3{
+    color: #da1e48;
+    font-size: 20px;
+}
+
+.feature-content p{
+    font-size: 16px;
+}
+
+.contact-info{
+    padding:80px 40px;
+}
+
+.contact-info h3{
+    color:#D91F43;
+    font-size:24px;
+    font-weight:500;
+    margin-bottom:40px;
+}
+
+.office{
+    display:flex;
+    gap:20px;
+    margin-bottom:35px;
+}
+
+.office img{
+    width:43px;
+    height:56px;
+    flex-shrink:0;
+    /* object-fit: cover; */
+}
+
+.office strong{
+    font-size:16px;
+    color:#222;
+}
+
+.office p{
+    margin:0;
+    font-size:16px;
+    line-height:1.7;
+}
+
+.office a{
+    color: #da1e48;
+    text-decoration: none;
+}
+
+.contact-item{
+    display:flex;
+    gap:20px;
+    padding:24px 0;
+    border-top:1px solid #e5e5e5;
+}
+
+.contact-item:last-child{
+    border-bottom:1px solid #e5e5e5;
+}
+
+.contact-item img{
+    width:52px;
+    height:52px;
+    flex-shrink:0;
+    object-fit: cover;
+}
+
+.contact-item span{
+    display:block;
+    color:#D91F43;
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.contact-item a,
+.contact-item p{
+    margin:0;
+    color:#da1e48;
+    text-decoration:none;
+    font-size:16px;
+}
+
+.practices .practices-heading{
+    display: none;
+}
+
+.practices .practices-item a{
+    text-decoration: none;
+}
+
+.practices .practices-item>a {
+    padding: 5px 10px;
+}
+
+.practices .practices-content h3{
+    font-weight: 600;
+}

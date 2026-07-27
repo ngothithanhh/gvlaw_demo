@@ -121,4 +121,39 @@
     color: #fff;
 }
 
+.practices-file {
+    padding: 10px 15px 70px;
+    text-align: center;
+}
+
+.practices-file__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 250px;
+    border: 2px solid #da1e48;
+    padding: 5px 20px;
+    color: #da1e48;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-decoration: none;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.practices-file__button:hover,
+.practices-file__button:focus-visible {
+    /* background: #fff; */
+    background: #da1e48;
+    color: #fff;
+
+
+}
+
+.practices-file__button i {
+    font-size: 21px;
+}
+
 

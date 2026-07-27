@@ -65,7 +65,7 @@
                             It is growing fast given the increasing demand for our…
                         </p>
 
-                        <a href="#" class="btn-about">
+                        <a href="<?php echo get_permalink(get_page_by_path('about-us'));?>" class="btn-about">
                             Read More
                         </a>
 
@@ -106,7 +106,7 @@
                             best legal representation with reasonable legal fees…
                         </p>
 
-                        <a href="#" class="btn-about">
+                        <a href="<?php echo get_permalink(get_page_by_path('our-core-values'));?>" class="btn-about">
                             Read More
                         </a>
 

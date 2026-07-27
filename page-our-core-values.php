@@ -7,17 +7,12 @@ get_template_part(
     null,
     [
         'title' => 'OUR CORE VALUES',
-        'background' => get_template_directory_uri().'/assets/images/Mask-Group-184.png'
+        'background' => get_template_directory_uri().'/assets/images/gvlawyers-local-c0znI3Ou39qihvy.png'
     ]
 );
 
 ?>
 
-<style>
-    .hero-overlay{
-        background: none;
-    }
-</style>
 
 <section class="feature-content">
     <div class="container">

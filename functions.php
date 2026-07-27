@@ -351,12 +351,83 @@ function gvlaw_assets()
         'legal-updates',
         'news-events',
         'job-opportunities',
+        'practices',
+        'real-estate'
     ])) {
         wp_enqueue_style(
             'hero-about-css',
             get_template_directory_uri() . '/assets/css/about/hero-about.css',
             [],
             filemtime(get_template_directory() . '/assets/css/about/hero-about.css')
+        );
+    }
+
+    if(is_page('practices')){
+        wp_enqueue_style(
+            'practices-home',
+            get_template_directory_uri() . '/assets/css/practices-home.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/practices-home.css')
+
+        );
+
+        wp_enqueue_script(
+            'scroll-animation-js',
+            get_template_directory_uri() . '/assets/js/scroll-animation.js',
+            [],
+            filemtime(get_template_directory() . '/assets/js/scroll-animation.js'),
+            true
+        );
+
+    }
+
+    if (is_page([
+        'real-estate',
+        'banking',
+        'in-house-counseling',
+        'family-law',
+        'corporate-social-responsibility',
+        'corporate-governance-compliance',
+        'corporate-and-private-equity',
+        'commercial-arbitration',
+        'civil-advisory-and-litigation',
+        'maritime-shipping',
+        'legal-translation',
+        'labour-employment',
+        'intellectual-property',
+        'inbound-outbound-investment',
+        'tax',
+        'mergers-acquisitions',
+    ])) {
+        wp_enqueue_style(
+            'hero-about-css',
+            get_template_directory_uri() . '/assets/css/about/hero-about.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/about/hero-about.css')
+        );
+
+        wp_enqueue_style(
+            'practices-feature',
+            get_template_directory_uri() . '/assets/css/practices-feature.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/practices-feature.css')
+
+        );
+
+        wp_enqueue_style(
+            'practices-home',
+            get_template_directory_uri() . '/assets/css/practices-home.css',
+            [],
+            filemtime(get_template_directory() . '/assets/css/practices-home.css')
+
+        );
+
+        wp_enqueue_script(
+            'scroll-animation-js',
+            get_template_directory_uri() . '/assets/js/scroll-animation.js',
+            [],
+            filemtime(get_template_directory() . '/assets/js/scroll-animation.js'),
+            true
         );
     }
 
