@@ -62,7 +62,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="col-inner">
-                                <h3>HANOI – Head Office</h3>
+                                <h3>HANOI – Branch Office</h3>
                                 <div class="footer-social">
                                     <ul class="footer-contact">
                                         <li>
