@@ -23,7 +23,7 @@ $terms = get_terms([
         type="text"
         name="search"
         value="<?= esc_attr($search); ?>"
-        placeholder="Search..."
+        placeholder="<?php echo esc_attr(gvlaw_translate('Search...')); ?>"
     >
 
     <select name="category">

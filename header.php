@@ -79,7 +79,7 @@
 
         </div>
 
-        <button class="menu-toggle" aria-label="Open menu">
+        <button class="menu-toggle" aria-label="<?php echo esc_attr(gvlaw_translate('Open menu')); ?>">
             <i class="bi bi-list"></i>
         </button>
 
@@ -89,7 +89,7 @@
 
 <div class="mobile-menu">
 
-    <button class="close-menu" aria-label="Close menu">
+    <button class="close-menu" aria-label="<?php echo esc_attr(gvlaw_translate('Close menu')); ?>">
         <i class="bi bi-x-lg"></i>
     </button>
 

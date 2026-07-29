@@ -7,11 +7,11 @@ $practices_file_url = get_post_meta(
 );
 
 if (!$practices_file_url) {
-    $about_page = get_page_by_path('about-us');
+    $about_page_id = gvlaw_page_id('about-us');
 
-    if ($about_page) {
+    if ($about_page_id) {
         $practices_file_url = get_post_meta(
-            $about_page->ID,
+            $about_page_id,
             'gvlaw_about_profile_url',
             true
         );
@@ -28,7 +28,7 @@ get_template_part(
     'template-parts/about/hero',
     null,
     [
-        'title'      => 'practices',
+        'title'      => gvlaw_translate('PRACTICES'),
         'background' => get_template_directory_uri() . '/assets/images/Group-2231.png',
     ]
 );
@@ -61,7 +61,7 @@ get_template_part(
         target="_blank"
         rel="noopener"
     >
-        <?php esc_html_e("GV LAWYERS' PROFILE", 'gvlaw'); ?>
+        <?php echo esc_html(gvlaw_translate("GV LAWYERS' PROFILE")); ?>
         <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
     </a>
 </div>

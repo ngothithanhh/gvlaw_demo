@@ -9,10 +9,10 @@
             id="live-search"
             type="search"
             class="search-field"
-            placeholder="Search..."
+            placeholder="<?php echo esc_attr(gvlaw_translate('Search...')); ?>"
             value="<?php echo get_search_query(); ?>"
             name="s"
-            aria-label="Search">
+            aria-label="<?php echo esc_attr(gvlaw_translate('Search')); ?>">
 
         <button type="submit" class="search-submit">
 

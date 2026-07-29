@@ -24,7 +24,7 @@
                         class="btn-read-more"
                         target="_blank"
                         rel="noopener noreferrer">
-                        READ MORE
+                        <?php echo esc_html(gvlaw_translate('READ MORE')); ?>
                     </a>
 
                     <h2>OUR PERSONAL DATA PROTECTION POLICIES</h2>
@@ -33,7 +33,7 @@
                         class="btn-read-more"
                         target="_blank"
                         rel="noopener noreferrer">
-                        READ MORE
+                        <?php echo esc_html(gvlaw_translate('READ MORE')); ?>
                     </a>
 
                 </div>
