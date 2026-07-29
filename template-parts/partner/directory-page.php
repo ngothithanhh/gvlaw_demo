@@ -14,6 +14,10 @@ $lawyer_position = isset($_GET['lawyer_position'])
     ? sanitize_title(wp_unslash($_GET['lawyer_position']))
     : '';
 
+$current_language = function_exists('pll_current_language')
+    ? pll_current_language('slug')
+    : '';
+
 $partner_query_args = [
     'post_type'      => 'partner',
     'posts_per_page' => 12,
@@ -22,6 +26,10 @@ $partner_query_args = [
     'order'          => 'ASC',
     'paged'          => $paged,
 ];
+
+if ($current_language) {
+    $partner_query_args['lang'] = $current_language;
+}
 
 if ($lawyer_search) {
     $partner_query_args['s'] = $lawyer_search;
@@ -38,10 +46,16 @@ if ($lawyer_position) {
 }
 
 $partner_query = new WP_Query($partner_query_args);
-$positions = get_terms([
+$position_query_args = [
     'taxonomy'   => 'position',
     'hide_empty' => true,
-]);
+];
+
+if ($current_language) {
+    $position_query_args['lang'] = $current_language;
+}
+
+$positions = get_terms($position_query_args);
 
 $page_id = get_queried_object_id();
 $people_page_url = get_permalink($page_id);

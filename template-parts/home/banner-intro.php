@@ -24,10 +24,22 @@
                         <div class="col-6">
                             <p>
                                 <?php
-                                  $partner_count = wp_count_posts('partner')->publish;
+                                $partner_count_query_args = [
+                                    'post_type'      => 'partner',
+                                    'post_status'    => 'publish',
+                                    'posts_per_page' => 1,
+                                    'fields'         => 'ids',
+                                ];
+
+                                if (function_exists('pll_current_language')) {
+                                    $partner_count_query_args['lang'] = pll_current_language('slug');
+                                }
+
+                                $partner_count_query = new WP_Query($partner_count_query_args);
+                                $partner_count = (int) $partner_count_query->found_posts;
                                 ?>
 
-                                <span class="counter" data-target="<?= $partner_count ?>">0</span>
+                                <span class="counter" data-target="<?php echo esc_attr($partner_count); ?>">0</span>
                             </p>
                             <p><span>PARTNERS AND STAFFS</span></p>
                         </div>
