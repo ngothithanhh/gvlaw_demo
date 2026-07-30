@@ -17,8 +17,8 @@
             </div>
         </div>
 
-        <a href="<?php echo get_permalink(get_page_by_path('strategy-partnership')); ?>" class="btn-read-more">
-            SEE ALL  
+        <a href="<?php echo esc_url(gvlaw_page_url('strategy-partnership')); ?>" class="btn-read-more">
+            <?php echo esc_html(gvlaw_translate('SEE ALL')); ?>
         </a>
     </div>
 

@@ -17,9 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             formData.append("action", "filter_publications");
             formData.append("slug", this.dataset.slug);
-            formData.append("nonce", gvlaw_ajax.nonce);
+            formData.append("nonce", gvlaw_publications_ajax.nonce);
 
-            fetch(gvlaw_ajax.ajax_url, {
+            fetch(gvlaw_publications_ajax.ajax_url, {
                 method: "POST",
                 body: formData
             })

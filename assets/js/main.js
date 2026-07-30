@@ -1,79 +1,84 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const searchButton = document.querySelector(".search-btn");
+    const searchOverlay = document.querySelector(".header-search-overlay");
+    const searchCloseButton = document.querySelector(".header-search-close");
+    const headerSearchInput = document.querySelector("#header-search-input");
 
-    const input = document.querySelector("#live-search");
-    const results = document.querySelector("#search-results");
+    const closeHeaderSearch = () => {
+        if (!searchOverlay) return;
 
-    // console.log("Live Search Loaded");
+        searchOverlay.classList.remove("is-open");
+        searchOverlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("header-search-open");
+        searchButton?.setAttribute("aria-expanded", "false");
+    };
 
-    if (!input || !results) return;
+    const openHeaderSearch = () => {
+        if (!searchOverlay) return;
 
-    let timeout;
+        searchOverlay.classList.add("is-open");
+        searchOverlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("header-search-open");
+        searchButton?.setAttribute("aria-expanded", "true");
+        window.setTimeout(() => headerSearchInput?.focus(), 100);
+    };
 
-    input.addEventListener("keyup", function () {
+    searchButton?.addEventListener("click", openHeaderSearch);
+    searchCloseButton?.addEventListener("click", closeHeaderSearch);
 
-        clearTimeout(timeout);
+    searchOverlay?.addEventListener("click", (event) => {
+        if (event.target === searchOverlay) closeHeaderSearch();
+    });
 
-        const keyword = this.value.trim();
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeHeaderSearch();
+    });
 
-        if (keyword.length < 2) {
+    const initLiveSearch = (input, results, action, language = "") => {
+        if (!input || !results || !window.gvlaw_ajax) return;
 
-            results.innerHTML = "";
-            results.style.display = "none";
+        let timeout;
 
-            return;
+        input.addEventListener("input", () => {
+            window.clearTimeout(timeout);
+            const keyword = input.value.trim();
 
-        }
+            if (keyword.length < 2) {
+                results.innerHTML = "";
+                results.style.display = "none";
+                return;
+            }
 
-        timeout = setTimeout(() => {
-
-            fetch(gvlaw_ajax.ajax_url, {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded"
-                },
-
-                body: new URLSearchParams({
-
-                    action: "gvlaw_live_search",
-
-                    keyword: keyword,
-
-                    nonce: gvlaw_ajax.nonce
-
+            timeout = window.setTimeout(() => {
+                fetch(gvlaw_ajax.ajax_url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: new URLSearchParams({
+                        action,
+                        keyword,
+                        lang: language,
+                        nonce: gvlaw_ajax.nonce,
+                    }),
                 })
+                    .then((response) => response.text())
+                    .then((html) => {
+                        results.innerHTML = html;
+                        results.style.display = "block";
+                    });
+            }, 300);
+        });
+    };
 
-            })
+    initLiveSearch(
+        document.querySelector("#live-search"),
+        document.querySelector("#search-results"),
+        "gvlaw_live_search"
+    );
 
-            .then(response => response.text())
-
-            .then(html => {
-
-                results.innerHTML = html;
-
-                results.style.display = "block";
-
-            });
-
-        }, 300);
-
-    });
-
-    document.addEventListener("click", function (e) {
-
-        if (!e.target.closest(".search-wrapper")) {
-
-            results.style.display = "none";
-
-        }
-
-    });
-
-    // document.querySelector("#live-search").addEventListener("input", function () {
-    //     console.log(this.value);
-    // });
-
-   
-
+    initLiveSearch(
+        headerSearchInput,
+        document.querySelector("#header-search-results"),
+        "gvlaw_header_search",
+        gvlaw_ajax.lang || ""
+    );
 });

@@ -71,26 +71,21 @@ if (is_array($profile) && !empty($profile['url'])) {
 
                 </div>
 
-                <div class="expert">
-                    <h5>Expert</h5>
-                    <?php
-                        $practice_areas = get_the_terms(get_the_ID(), 'practice_area');
+                <?php
+                $practice_areas = get_the_terms(get_the_ID(), 'practice_area');
 
-                        if ($practice_areas && !is_wp_error($practice_areas)) :
-                    ?>
+                if ($practice_areas && !is_wp_error($practice_areas)) :
+                ?>
+                    <div class="expert">
+                        <h5>Expert</h5>
 
-                    <ul class="partner-practice">
-
-                        <?php foreach ($practice_areas as $practice) : ?>
-
-                            <li><?php echo esc_html($practice->name); ?></li>
-
-                        <?php endforeach; ?>
-
-                    </ul>
-
-                    <?php endif; ?>
-                </div>
+                        <ul class="partner-practice">
+                            <?php foreach ($practice_areas as $practice) : ?>
+                                <li><?php echo esc_html($practice->name); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
 
                 <?php if ($profile_url) : ?>
                     <div class="partner-profile-action">

@@ -70,16 +70,16 @@
 
             <!-- Search -->
             <div class="search">
-                <a class="search-btn">
+                <button type="button" class="search-btn" aria-label="<?php echo esc_attr(gvlaw_translate('Search')); ?>" aria-expanded="false">
                     <i class="bi bi-search"></i>
-                </a>
+                </button>
 
             </div>
             
 
         </div>
 
-        <button class="menu-toggle" aria-label="Open menu">
+        <button class="menu-toggle" aria-label="<?php echo esc_attr(gvlaw_translate('Open menu')); ?>">
             <i class="bi bi-list"></i>
         </button>
 
@@ -89,7 +89,7 @@
 
 <div class="mobile-menu">
 
-    <button class="close-menu" aria-label="Close menu">
+    <button class="close-menu" aria-label="<?php echo esc_attr(gvlaw_translate('Close menu')); ?>">
         <i class="bi bi-x-lg"></i>
     </button>
 
@@ -104,4 +104,25 @@
 </div>
 
 <div class="overlay"></div>
+
+<div class="header-search-overlay" aria-hidden="true">
+    <button type="button" class="header-search-close" aria-label="<?php echo esc_attr(gvlaw_translate('Close menu')); ?>">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+
+    <form role="search" method="get" class="header-search-form" action="<?php echo esc_url(home_url('/')); ?>">
+        <label class="screen-reader-text" for="header-search-input"><?php echo esc_html(gvlaw_translate('Search')); ?></label>
+        <input
+            id="header-search-input"
+            type="search"
+            name="s"
+            placeholder="<?php echo esc_attr(gvlaw_translate('Search...')); ?>"
+            autocomplete="off"
+        >
+        <button type="submit" aria-label="<?php echo esc_attr(gvlaw_translate('Search')); ?>">
+            <i class="bi bi-search" aria-hidden="true"></i>
+        </button>
+        <div id="header-search-results" class="header-search-results" aria-live="polite"></div>
+    </form>
+</div>
 

@@ -18,15 +18,7 @@
 
                 <div class="csr-content">
 
-                    <h2>CORPORATE SOCIAL RESPONSIBILITY</h2>
-
-                    <p>
-                        GV Lawyers is a typical example of a flourishing law firm. Our optimistic culture and client-focused values are, in our belief, what makes us unique.
-                    </p>
-
-                    <a href="<?php echo get_permalink(get_page_by_path('corporate-social-responsibility')); ?>" class="btn-read-more">
-                        READ MORE
-                    </a>
+                    <?php gvlaw_language_template_part('template-parts/about/csr-copy'); ?>
 
                 </div>
 

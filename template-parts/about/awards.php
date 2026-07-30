@@ -66,10 +66,10 @@
 
         <div class="text-center mt-5">
 
-            <a href="<?php echo get_permalink(get_page_by_path('honor-ranks-awards'));?>"
+            <a href="<?php echo esc_url(gvlaw_page_url('honor-ranks-awards')); ?>"
                class="btn-read-more">
 
-                READ MORE
+                <?php echo esc_html(gvlaw_translate('READ MORE')); ?>
 
             </a>
 

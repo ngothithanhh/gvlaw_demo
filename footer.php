@@ -25,7 +25,7 @@
                             TO WORK FOR YOU
                         </h3>
                         <div class="contact">
-                            <a href="<?php echo get_permalink(get_page_by_path('contact')); ?>">contact us</a>
+                            <a href="<?php echo esc_url(gvlaw_page_url('contact')); ?>"><?php echo esc_html(gvlaw_translate('contact us')); ?></a>
                         </div>
                     </div>
                     
@@ -99,7 +99,7 @@
                         </div>
                         <div class="col-md-4">
                             <div class="col-inner">
-                               <h3>CONTACT US</h3>
+                               <h3><?php echo esc_html(gvlaw_translate('CONTACT US')); ?></h3>
                                 <?php echo do_shortcode('[contact-form-7 id="4f91059" title="Contact form 1"]'); ?>
                             </div>
 
@@ -159,7 +159,7 @@
             <p>
                 © <?php echo date('Y'); ?>
                 <?php bloginfo('name'); ?>.
-                All Rights Reserved.
+                <?php echo esc_html(gvlaw_translate('All Rights Reserved.')); ?>
             </p>
 
         </div>

@@ -110,7 +110,7 @@ $page_content = get_post_field(
                 type="search"
                 name="lawyer_search"
                 value="<?php echo esc_attr($lawyer_search); ?>"
-                placeholder="<?php esc_attr_e('Search...', 'gvlaw'); ?>"
+                placeholder="<?php echo esc_attr(gvlaw_translate('Search...')); ?>"
             >
 
             <label class="screen-reader-text" for="lawyer-position">
@@ -144,7 +144,7 @@ $page_content = get_post_field(
             </div>
 
             <?php if ($partner_query->max_num_pages > 1) : ?>
-                <nav class="mt-5 d-flex justify-content-center" aria-label="<?php esc_attr_e('Lawyer pagination', 'gvlaw'); ?>">
+                <nav class="mt-5 d-flex justify-content-center" aria-label="<?php echo esc_attr(gvlaw_translate('Lawyer pagination')); ?>">
                     <?php
                     echo paginate_links([
                         'total'     => $partner_query->max_num_pages,
