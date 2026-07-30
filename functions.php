@@ -183,6 +183,7 @@ function gvlaw_theme_strings()
         'Commercial Arbitration', 'Inbound & Outbound Investment', 'Tax',
         'FIND AND CONTACT US IN', 'HO CHI MINH', 'HA NOI',
         'Ho Chi Minh City – Head Office', 'Ha Noi Office', 'CONNECTING WITH US',
+        'People', 'Page', 'Article',
         'TOP INTERNATIONAL LAW FIRM IN VIETNAM',
         'GLOBAL VIETNAM LAWYERS (GV LAWYERS) is a group of dedicated and well experienced lawyers who have started and advanced their careers with the most distinguished law firms in Viet Nam. Proudly based in Vietnam, GLOBAL VIETNAM LAWYERS provides full range of legal services to Vietnamese, foreign and foreign-based corporations and individuals in domestic and cross-border matters.',
         'Our legal staff consists of more than 60 Senior Associates, Associates and Para-Legal Officers altogether. It is growing fast given the increasing demand for our…',
@@ -345,6 +346,7 @@ function gvlaw_assets()
         [
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce'    => wp_create_nonce('gvlaw_live_search'),
+            'lang'     => function_exists('pll_current_language') ? pll_current_language() : '',
         ]
     );
 
@@ -495,7 +497,7 @@ function gvlaw_assets()
             true
         );
 
-        wp_localize_script('home-js', 'gvlaw_ajax', [
+        wp_localize_script('home-js', 'gvlaw_publications_ajax', [
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce'    => wp_create_nonce('publication_nonce')
         ]);
@@ -741,6 +743,14 @@ function gvlaw_assets()
             filemtime(get_template_directory() . '/assets/css/partner-detail.css')
         );
     }
+
+    // Loaded last so responsive rules can safely refine every page template.
+    wp_enqueue_style(
+        'gvlaw-mobile',
+        get_template_directory_uri() . '/assets/css/mobile.css',
+        [],
+        filemtime(get_template_directory() . '/assets/css/mobile.css')
+    );
 }
 add_action('wp_enqueue_scripts', 'gvlaw_assets');
 require_once get_template_directory() . '/inc/post-types.php';

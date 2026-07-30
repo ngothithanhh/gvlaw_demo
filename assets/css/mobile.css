@@ -1,0 +1,418 @@
+/*
+ * Responsive refinements loaded after page-specific styles.
+ * Keeping these rules in one final stylesheet prevents a page stylesheet from
+ * accidentally restoring a desktop-only layout on smaller screens.
+ */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+img,
+svg,
+video,
+iframe {
+    max-width: 100%;
+}
+
+iframe {
+    width: 100%;
+}
+
+.entry-content img,
+.feature-content img,
+.wp-block-image img {
+    height: auto;
+}
+
+@media (max-width: 1199.98px) {
+    .site-header .site-container {
+        max-width: none;
+    }
+
+    .menu {
+        gap: 4px;
+    }
+
+    .menu li {
+        padding: 8px 6px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .practices .practices-heading p {
+        width: min(900px, 100%);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .container {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .site-header {
+        height: 80px;
+    }
+
+    .site-header .site-container {
+        min-height: 80px;
+    }
+
+    .site-header .logo img {
+        width: auto;
+        max-width: 130px;
+        max-height: 46px;
+    }
+
+    .mobile-menu {
+        left: -100%;
+        width: min(88vw, 360px);
+        padding: 16px 20px 28px;
+    }
+
+    .mobile-nav {
+        margin-top: 18px;
+    }
+
+    .mobile-nav .sub-menu {
+        position: static;
+        transform: none;
+    }
+
+    .header-search-form input {
+        font-size: 20px;
+    }
+
+    .hero-banner {
+        min-height: min(720px, 88svh);
+    }
+
+    .hero-content h3,
+    .hero-content h1 {
+        line-height: 1.15;
+    }
+
+    .hero-content h3 {
+        font-size: clamp(32px, 6vw, 48px);
+    }
+
+    .hero-content h1 {
+        font-size: clamp(40px, 8vw, 58px);
+    }
+
+    .about-heading {
+        margin-top: -56px;
+    }
+
+    .about-wrapper .about-heading {
+        height: auto;
+        min-height: 280px;
+        padding: 40px 0;
+    }
+
+    .firm .col-3,
+    .practices .col-3 {
+        flex: 0 0 50%;
+        width: 50%;
+    }
+
+    .home-partners .col-lg-10 {
+        padding: 0 48px;
+    }
+
+    .publication-grid {
+        height: auto;
+    }
+
+    .featured-post img {
+        height: min(58vw, 450px);
+    }
+
+    .featured-post h3 {
+        font-size: clamp(24px, 4vw, 34px);
+    }
+
+    .partner-heading,
+    .partner-heading p {
+        text-align: center;
+    }
+
+    .partner-heading h3::after {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .people-intro .container,
+    .feature-content {
+        margin-top: -56px;
+    }
+
+    .info {
+        margin-top: -180px;
+    }
+
+    .info .row {
+        height: auto;
+    }
+
+    .info .row > .col-4,
+    .info .row > .col-6 {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    .info .partner-image {
+        height: 420px;
+    }
+
+    .info .col-6 {
+        padding: 0 30px 30px;
+    }
+
+    .culture-content {
+        padding: 42px;
+    }
+
+    .office-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: thin;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .container {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .site-header .logo img {
+        max-width: 112px;
+    }
+
+    .header-right .language-switcher a:not(.active),
+    .header-right .language-switcher span {
+        display: none;
+    }
+
+    .header-right {
+        gap: 4px;
+        right: 10px;
+    }
+
+    .menu-toggle {
+        left: 8px;
+    }
+
+    .header-search-overlay {
+        padding: 16px;
+    }
+
+    .header-search-form input {
+        padding: 13px 16px;
+        font-size: 17px;
+    }
+
+    .header-search-form button {
+        padding: 0 16px;
+        font-size: 24px;
+    }
+
+    .about-contact {
+        flex-wrap: wrap;
+    }
+
+    .about-contact .about,
+    .about-contact .contact {
+        width: min(100%, 250px);
+    }
+
+    .about-heading .abouts h3,
+    .about-content h3,
+    .firm .col-12 h3,
+    .section-heading h2,
+    .partner-heading h3 {
+        font-size: 27px;
+        line-height: 1.3;
+    }
+
+    .about-content,
+    .feature-content .container {
+        padding: 24px 20px;
+    }
+
+    .firm .col-3,
+    .practices .col-3 {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .practices .practices-heading p {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .practices-item {
+        width: min(100%, 420px);
+    }
+
+    .practices-file {
+        padding-bottom: 46px;
+    }
+
+    .practices-file__button {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .partnerSwiper,
+    .partner-card {
+        height: 340px;
+    }
+
+    .partner-card {
+        width: min(100%, 274px);
+    }
+
+    .home-partners .col-lg-10 {
+        padding: 0 34px;
+    }
+
+    .home-partners .swiper-button-next {
+        right: 0;
+    }
+
+    .featured-post img,
+    .small-post img {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .featured-post .content {
+        padding: 14px;
+    }
+
+    .featured-post h3 {
+        margin: 8px 0;
+        font-size: 22px;
+    }
+
+    .publication-filter {
+        gap: 14px 20px;
+        margin-bottom: 32px;
+    }
+
+    .contact-section {
+        padding: 48px 0;
+    }
+
+    .section-title,
+    .office-content h3,
+    .post-title {
+        font-size: 26px;
+    }
+
+    .office-content li {
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .office-content img {
+        flex: 0 0 25px;
+    }
+
+    .info {
+        margin-top: -100px;
+        border-radius: 12px;
+    }
+
+    .info .partner-image {
+        height: 340px;
+    }
+
+    .info .col-6 {
+        padding: 0 20px 24px;
+    }
+
+    .partner-profile-button {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+        text-align: center;
+    }
+
+    .culture-content {
+        padding: 32px 24px;
+    }
+
+    .culture-content .intro,
+    .culture-item p,
+    .entry-content,
+    .feature-content {
+        text-align: left;
+    }
+
+    .value-card .title {
+        padding: 14px 18px;
+        font-size: 22px;
+    }
+
+    .container .value-card .overlay {
+        padding: 24px;
+    }
+
+    .overlay h3 {
+        font-size: 26px;
+    }
+
+    .footer-wrapper .banner {
+        height: 260px;
+    }
+
+    .footer-banner .content h3 {
+        padding-right: 16px;
+        padding-left: 16px;
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .footer-content .col-inner {
+        padding: 18px 16px;
+    }
+
+    .entry-content table,
+    .wp-block-table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 399.98px) {
+    .site-header .logo img {
+        max-width: 96px;
+    }
+
+    .language-switcher img {
+        width: 21px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
